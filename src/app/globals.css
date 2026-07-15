@@ -1,0 +1,83 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg: 255 255 255;
+  --fg: 2 6 23;
+  --muted: 100 116 139;
+  --border: 226 232 240;
+  --navH: 72px;
+}
+
+.dark{
+  --bg: 15 23 42;
+  --fg: 226 232 240;
+  --muted: 148 163 184;
+  --border: 51 65 85;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--navH); }
+section { scroll-margin-top: var(--navH); }
+
+body{
+  color: rgb(var(--fg));
+  background: rgb(var(--bg));
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection{ background: rgba(59,130,246,0.25); }
+
+.glass{
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(226,232,240,0.7);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+  backdrop-filter: blur(14px);
+}
+.dark .glass{
+  background: rgba(2,6,23,0.45);
+  border: 1px solid rgba(51,65,85,0.65);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+:focus-visible{ outline: 2px solid #3B82F6; outline-offset: 3px; }
+
+@keyframes shimmer {
+  0% { background-position: 0% 50% }
+  100% { background-position: 100% 50% }
+}
+
+@keyframes meshMove {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(2%, -3%, 0) scale(1.03); }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.01); }
+}
+
+.mesh{
+  position: absolute;
+  inset: -40% -20% auto -20%;
+  height: 90vh;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 40% at 20% 20%, rgba(59,130,246,0.25), transparent 60%),
+    radial-gradient(40% 40% at 80% 30%, rgba(30,58,138,0.22), transparent 60%),
+    radial-gradient(40% 40% at 50% 70%, rgba(10,37,64,0.18), transparent 60%);
+  filter: blur(20px);
+  transform: translateZ(0);
+  animation: meshMove 14s ease-in-out infinite alternate;
+}
+
+.mesh::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(59,130,246,0.14), rgba(30,58,138,0.08), rgba(59,130,246,0.14));
+  background-size: 200% 200%;
+  animation: shimmer 12s ease infinite;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+
+.dark .mesh{ opacity: 0.85; }

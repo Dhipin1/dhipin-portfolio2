@@ -1,0 +1,27 @@
+﻿export const skills = [
+  { category: "Programming Languages", items: ["Python", "SQL", "Bash"] },
+  {
+    category: "AI / ML",
+    items: [
+      "Machine Learning",
+      "Deep Learning",
+      "NLP",
+      "Large Language Models",
+      "Retrieval-Augmented Generation",
+      "Computer Vision",
+      "Prompt Engineering",
+      "Embeddings",
+      "Vector Search",
+      "Feature Engineering",
+      "EDA",
+      "Statistical Modeling",
+      "Explainable AI",
+    ],
+  },
+  { category: "Frameworks", items: ["TensorFlow", "PyTorch", "Scikit-learn", "CNN", "Hugging Face", "Ollama", "FAISS"] },
+  { category: "Deployment", items: ["FastAPI", "REST APIs", "Docker"] },
+  { category: "Databases", items: ["MySQL", "MongoDB"] },
+  { category: "Visualization", items: ["Power BI", "Tableau", "Matplotlib", "Seaborn"] },
+  { category: "MLOps", items: ["MLflow", "CI/CD", "Model Versioning"] },
+  { category: "Tools", items: ["Git", "GitHub", "Jupyter Notebook"] },
+];
